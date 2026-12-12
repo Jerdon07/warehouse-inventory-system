@@ -56,7 +56,11 @@ class StockTransferPolicy
     public function cancel(User $user, StockTransfer $stockTransfer): bool
     {
         return $user->hasPermissionTo('create_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::InTransit
+            && $stockTransfer->status === in_array($stockTransfer->status, [
+                StockTransferStatus::Draft,
+                StockTransferStatus::Pending,
+                StockTransferStatus::Approved,
+            ])
             && $user->id === $stockTransfer->requested_by;
     }
 }
