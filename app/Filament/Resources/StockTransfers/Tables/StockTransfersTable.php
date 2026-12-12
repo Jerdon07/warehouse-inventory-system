@@ -5,6 +5,7 @@ namespace App\Filament\Resources\StockTransfers\Tables;
 use App\Filament\Resources\StockTransfers\Actions\ApproveStockTransferAction;
 use App\Filament\Resources\StockTransfers\Actions\CancelStockTransferAction;
 use App\Filament\Resources\StockTransfers\Actions\DispatchStockTransferAction;
+use App\Filament\Resources\StockTransfers\Actions\ReceiveStockTransferAction;
 use App\Filament\Resources\StockTransfers\Actions\RejectStockTransferAction;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
@@ -45,8 +46,9 @@ class StockTransfersTable
                 ActionGroup::make([
                     ViewAction::make(),
                     ApproveStockTransferAction::make(),
-                    RejectStockTransferAction::make(),
                     DispatchStockTransferAction::make(),
+                    ReceiveStockTransferAction::make(),
+                    RejectStockTransferAction::make(),
                     CancelStockTransferAction::make(),
                     EditAction::make(),
                 ]),
