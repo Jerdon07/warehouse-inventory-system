@@ -17,7 +17,7 @@ class StockMovement extends Model
     {
         return [
             'movement_type' => StockMovementType::class,
-            'quantity' => 'decimal:2',
+            'quantity' => 'decimal:3',
         ];
     }
 

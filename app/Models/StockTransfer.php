@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['from_warehouse_id', 'to_warehouse_id', 'status', 'requested_by', 'approved_by'])]
+#[Fillable(['from_warehouse_id', 'to_warehouse_id', 'status', 'requested_by', 'approved_by', 'receipt_notes'])]
 class StockTransfer extends Model
 {
     protected function casts(): array
