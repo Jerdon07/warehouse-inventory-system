@@ -68,8 +68,8 @@ class DispatchStockTransfer
                     $picked = bcadd($picked, $quantity, 3);
                 }
 
-                if (bccomp($picked, $this->decimal($item->quantity), 3) !== 0) {
-                    $this->fail("Picks must total {$item->quantity}, got {$picked}.");
+                if (bccomp($picked, $this->decimal($item->quantity), 3) > 0) {
+                    $this->fail("You cannot send more than the {$item->quantity} requested.");
                 }
             }
 
