@@ -14,7 +14,7 @@ class RejectStockTransferAction
         return Action::make('reject')
             ->requiresConfirmation()
             ->icon(Heroicon::XCircle)
-            ->visible(fn (StockTransfer $record): bool => auth()->user()->can('approve', $record))
+            ->visible(fn (StockTransfer $record): bool => auth()->user()->can('reject', $record))
             ->action(function (StockTransfer $record) {
                 $record->update([
                     'status' => StockTransferStatus::Rejected,
