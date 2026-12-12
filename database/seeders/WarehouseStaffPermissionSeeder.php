@@ -47,6 +47,7 @@ class WarehouseStaffPermissionSeeder extends Seeder
                 /* StockTransfer */
                 'view_stock_transfers',
                 'view_any_stock_transfers',
+                'receive_stock_transfers',
 
                 /* StockTransferItem */
                 'view_stock_transfer_items',
