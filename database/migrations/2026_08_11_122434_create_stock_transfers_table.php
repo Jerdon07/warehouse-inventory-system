@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('status', ['draft', 'pending', 'approved', 'in_transit', 'received', 'cancelled', 'rejected']);
             $table->foreignId('requested_by')->nullable()->constrained('users')->restrictOnDelete();
             $table->foreignId('approved_by')->nullable()->constrained('users')->restrictOnDelete();
+            $table->text('receipt_notes')->nullable();
             $table->timestamps();
         });
     }

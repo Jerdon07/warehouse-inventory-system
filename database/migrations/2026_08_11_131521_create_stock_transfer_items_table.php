@@ -13,6 +13,7 @@ return new class extends Migration
             $table->foreignId('stock_transfer_id')->constrained()->restrictOnDelete();
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->decimal('quantity', 12, 3);
+            $table->unique(['stock_transfer_id', 'product_id']);
             $table->timestamps();
         });
     }
