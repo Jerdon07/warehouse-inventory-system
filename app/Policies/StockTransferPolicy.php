@@ -53,14 +53,21 @@ class StockTransferPolicy
             && $user->id === $stockTransfer->requested_by;
     }
 
+    public function receive(User $user, StockTransfer $stockTransfer): bool
+    {
+        return $user->hasPermissionTo('receive_stock_transfers')
+            && $stockTransfer->status === StockTransferStatus::InTransit
+            && $user->id !== $stockTransfer->requested_by;
+    }
+
     public function cancel(User $user, StockTransfer $stockTransfer): bool
     {
         return $user->hasPermissionTo('create_stock_transfers')
-            && $stockTransfer->status === in_array($stockTransfer->status, [
+            && in_array($stockTransfer->status, [
                 StockTransferStatus::Draft,
                 StockTransferStatus::Pending,
                 StockTransferStatus::Approved,
-            ])
+            ], true)
             && $user->id === $stockTransfer->requested_by;
     }
 }
