@@ -24,6 +24,7 @@ class StockTransferForm
                     ->afterStateUpdated(fn (Set $set) => $set('items', [])),
                 Select::make('to_warehouse_id')
                     ->relationship('toWarehouse', 'name')
+                    ->different('from_warehouse_id')
                     ->required(),
                 Repeater::make('items')
                     ->relationship('items')
@@ -49,6 +50,8 @@ class StockTransferForm
                                         ->havingRaw('SUM(quantity) > 0'));
                                 },
                             )
+                            ->distinct()
+                            ->disableOptionsWhenSelectedInSiblingRepeaterItems()
                             ->required(),
                         TextInput::make('quantity')
                             ->numeric()
