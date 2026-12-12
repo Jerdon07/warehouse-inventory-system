@@ -14,6 +14,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Validation\Rules\Unique;
 
 class ItemsRelationManager extends RelationManager
 {
@@ -25,6 +26,10 @@ class ItemsRelationManager extends RelationManager
             ->components([
                 Select::make('product_id')
                     ->relationship('product', 'name')
+                    ->unique(
+                        ignoreRecord: true,
+                        modifyRuleUsing: fn (Unique $rule) => $rule->where('stock_transfer_id', $this->getOwnerRecord()->getKey()),
+                    )
                     ->required(),
                 TextInput::make('quantity')
                     ->required()
