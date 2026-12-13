@@ -20,8 +20,8 @@ class StockTransferItem extends Model
         return $this->belongsTo(Product::class);
     }
 
-    public function picks(): HasMany
+    public function dispatchItems(): HasMany
     {
-        return $this->hasMany(StockTransferItemPick::class);
+        return $this->hasMany(DispatchItem::class);
     }
 }
