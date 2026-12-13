@@ -70,7 +70,7 @@ class ReceiveStockTransfer
             }
 
             $transfer->update([
-                'status' => StockTransferStatus::Received,
+                'status' => StockTransferStatus::Closed,
                 'receipt_notes' => $notes,
             ]);
         });

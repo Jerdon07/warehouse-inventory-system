@@ -37,5 +37,5 @@ it('adds only the received quantity to the destination', function () {
     ]], 'Five bags damaged', $user);
 
     expect((float) $to->stockMovements()->sum('quantity'))->toBe(95.0)
-        ->and($transfer->refresh()->status)->toBe(StockTransferStatus::Received);
+        ->and($transfer->refresh()->status)->toBe(StockTransferStatus::Closed);
 });
