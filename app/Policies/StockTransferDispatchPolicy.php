@@ -27,15 +27,4 @@ class StockTransferDispatchPolicy
         return $user->hasPermissionTo('update_stock_transfer_dispatches')
             && $dispatch->dispatched_by === $user->id;
     }
-
-    public function deleteAny(User $user): bool
-    {
-        return $user->hasPermissionTo('delete_any_stock_transfer_dispatches');
-    }
-
-    public function delete(User $user, StockTransferDispatch $dispatch): bool
-    {
-        return $user->hasPermissionTo('delete_stock_transfer_dispatches')
-            && $dispatch->dispatched_by === $user->id;
-    }
 }
