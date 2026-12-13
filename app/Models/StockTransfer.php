@@ -44,6 +44,11 @@ class StockTransfer extends Model
         return $this->hasMany(StockTransferItem::class);
     }
 
+    public function dispatches(): HasMany
+    {
+        return $this->hasMany(StockTransferDispatch::class);
+    }
+
     public function stockMovements(): MorphMany
     {
         return $this->morphMany(StockMovement::class, 'referenceable');
