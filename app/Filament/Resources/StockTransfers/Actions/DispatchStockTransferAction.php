@@ -72,12 +72,7 @@ class DispatchStockTransferAction
     private static function suggestPicks(StockTransfer $transfer, int $productId, float $needed): array
     {
         $available = StockMovement::query()
-            ->where('product_id', $productId)
-            ->whereHas('warehouseLocation', fn ($query) => $query->where('warehouse_id', $transfer->from_warehouse_id))
-            ->selectRaw('warehouse_location_id, SUM(quantity) as on_hand')
-            ->groupBy('warehouse_location_id')
-            ->havingRaw('SUM(quantity) > 0')
-            ->orderByDesc('on_hand')
+            ->onHandByLocation($productId, $transfer->from_warehouse_id)
             ->pluck('on_hand', 'warehouse_location_id');
 
         $picks = [];
