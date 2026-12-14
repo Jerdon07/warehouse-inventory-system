@@ -26,12 +26,15 @@ class DispatchItemPolicy
 
     public function update(User $user, DispatchItem $dispatchItem): bool
     {
-        return $user->hasPermissionTo('view_dispatch_items')
+        return $user->hasPermissionTo('update_dispatch_items')
+            && $dispatchItem->dispatch->dispatched_by === $user->id
             && $dispatchItem->dispatch->status === StockTransferDispatchStatus::Draft;
     }
 
     public function delete(User $user, DispatchItem $dispatchItem): bool
     {
-        return false;
+        return $user->hasPermissionTo('delete_dispatch_items')
+            && $dispatchItem->dispatch->dispatched_by === $user->id
+            && $dispatchItem->dispatch->status === StockTransferDispatchStatus::Draft;
     }
 }

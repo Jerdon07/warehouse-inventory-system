@@ -26,7 +26,8 @@ class StockTransferDispatchPolicy
     public function update(User $user, StockTransferDispatch $dispatch): bool
     {
         return $user->hasPermissionTo('update_stock_transfer_dispatches')
-            && $dispatch->dispatched_by === $user->id;
+            && $dispatch->dispatched_by === $user->id
+            && $dispatch->status === StockTransferDispatchStatus::Draft;
     }
 
     public function cancel(User $user, StockTransferDispatch $dispatch): bool
@@ -34,5 +35,12 @@ class StockTransferDispatchPolicy
         return $user->hasPermissionTo('cancel_stock_transfer_dispatches')
             && $dispatch->dispatched_by === $user->id
             && $dispatch->status === StockTransferDispatchStatus::Dispatched;
+    }
+
+    public function delete(User $user, StockTransferDispatch $dispatch): bool
+    {
+        return $user->hasPermissionTo('delete_stock_transfer_dispatches')
+            && $dispatch->dispatched_by === $user->id
+            && $dispatch->status === StockTransferDispatchStatus::Draft;
     }
 }

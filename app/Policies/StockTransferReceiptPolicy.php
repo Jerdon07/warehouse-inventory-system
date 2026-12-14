@@ -21,4 +21,14 @@ class StockTransferReceiptPolicy
     {
         return $user->hasPermissionTo('create_stock_transfer_receipts');
     }
+
+    public function update(User $user, StockTransferReceipt $dispatch): bool
+    {
+        return false;
+    }
+
+    public function delete(User $user, StockTransferReceipt $dispatch): bool
+    {
+        return false;
+    }
 }
