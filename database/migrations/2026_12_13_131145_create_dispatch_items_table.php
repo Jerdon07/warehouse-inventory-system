@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('dispatch_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('dispatch_id')->constrained('dispatches')->restrictOnDelete();
+            $table->foreignId('dispatch_id')->constrained('stock_transfer_dispatch')->restrictOnDelete();
             $table->foreignId('stock_transfer_item_id')->constrained('stock_transfers')->restrictOnDelete();
             $table->decimal('quantity', 12, 3);
             $table->timestamps();
