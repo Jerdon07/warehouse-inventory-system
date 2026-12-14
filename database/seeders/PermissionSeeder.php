@@ -32,6 +32,10 @@ class PermissionSeeder extends Seeder
             'warehouse_locations',
             'stock_transfers',
             'stock_transfer_items',
+            'stock_transfer_dispatches',
+            'dispatch_items',
+            'stock_transfer_receipts',
+            'stock_transfer_receipt_items',
 
             // Inventory
             'stock_movements',
@@ -91,6 +95,7 @@ class PermissionSeeder extends Seeder
             'approve_stock_transfers',
             'reject_stock_transfers',
             'receive_stock_transfers',
+            'cancel_stock_transfer_dispatches',
 
             // Inventory (execution-level actions, distinct from the
             // approval permissions above)

@@ -48,6 +48,16 @@ class WarehouseStaffPermissionSeeder extends Seeder
                 'view_stock_transfers',
                 'view_any_stock_transfers',
                 'receive_stock_transfers',
+                'view_stock_transfer_dispatches',
+                'view_any_stock_transfer_dispatches',
+                'view_dispatch_items',
+                'view_any_dispatch_items',
+                'view_stock_transfer_receipts',
+                'view_any_stock_transfer_receipts',
+                'create_stock_transfer_receipts',
+                'view_stock_transfer_receipt_items',
+                'view_any_stock_transfer_receipt_items',
+                'create_stock_transfer_receipt_items',
 
                 /* StockTransferItem */
                 'view_stock_transfer_items',
