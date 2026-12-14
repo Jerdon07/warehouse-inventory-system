@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\StockTransferDispatch;
 use App\Models\User;
+use App\StockTransferDispatchStatus;
 
 class StockTransferDispatchPolicy
 {
@@ -26,5 +27,12 @@ class StockTransferDispatchPolicy
     {
         return $user->hasPermissionTo('update_stock_transfer_dispatches')
             && $dispatch->dispatched_by === $user->id;
+    }
+
+    public function cancel(User $user, StockTransferDispatch $dispatch): bool
+    {
+        return $user->hasPermissionTo('cancel_stock_transfer_dispatches')
+            && $dispatch->dispatched_by === $user->id
+            && $dispatch->status === StockTransferDispatchStatus::Dispatched;
     }
 }
