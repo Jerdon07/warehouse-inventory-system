@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['warehouse_id', 'zone', 'aisle', 'rack', 'shelf', 'bin', 'description'])]
+#[Fillable(['warehouse_id', 'code', 'zone', 'aisle', 'rack', 'shelf', 'bin', 'description'])]
 class WarehouseLocation extends Model
 {
     use HasFactory, SoftDeletes;
@@ -37,6 +37,7 @@ class WarehouseLocation extends Model
     public function getFullLocationAttribute(): string
     {
         return collect([
+            $this->code,
             $this->zone,
             $this->aisle,
             $this->rack,

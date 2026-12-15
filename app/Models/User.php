@@ -44,6 +44,16 @@ class User extends Authenticatable implements FilamentUser
         return $this->belongsToMany(Role::class);
     }
 
+    public function warehouses(): BelongsToMany
+    {
+        return $this->belongsToMany(Warehouse::class)->withTimestamps();
+    }
+
+    public function worksAt(int $warehouseId): bool
+    {
+        return $this->warehouses()->whereKey($warehouseId)->exists();
+    }
+
     public function hasRole(string $role): bool
     {
         return $this->roles()->pluck('name')->contains($role);
