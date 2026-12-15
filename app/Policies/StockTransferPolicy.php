@@ -1,77 +1,56 @@
 <?php
 
-namespace App\Policies;
+namespace Database\Factories;
 
 use App\Models\StockTransfer;
 use App\Models\User;
+use App\Models\Warehouse;
 use App\StockTransferStatus;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class StockTransferPolicy
+/**
+ * @extends Factory<StockTransfer>
+ */
+class StockTransferFactory extends Factory
 {
-    public function viewAny(User $user): bool
+    public function definition(): array
     {
-        return $user->hasPermissionTo('view_any_stock_transfers');
+        return [
+            'from_warehouse_id' => Warehouse::factory(),
+            'to_warehouse_id' => Warehouse::factory(),
+            'status' => StockTransferStatus::Pending,
+            'requested_by' => User::factory(),
+            'approved_by' => null,
+            'closed_by' => null,
+            'closed_at' => null,
+            'close_reason' => null,
+        ];
     }
 
-    public function view(User $user, StockTransfer $stockTransfer): bool
+    public function approved(): static
     {
-        return $user->hasPermissionTo('view_stock_transfers');
+        return $this->state(fn () => [
+            'status' => StockTransferStatus::Approved,
+            'approved_by' => User::factory(),
+        ]);
     }
 
-    public function create(User $user): bool
+    public function inProgress(): static
     {
-        return $user->hasPermissionTo('create_stock_transfers');
+        return $this->state(fn () => [
+            'status' => StockTransferStatus::InProgress,
+            'approved_by' => User::factory(),
+        ]);
     }
 
-    public function update(User $user, StockTransfer $stockTransfer): bool
+    public function closed(?string $reason = null): static
     {
-        return $user->hasPermissionTo('update_stock_transfers')
-            && in_array($stockTransfer->status, [
-                StockTransferStatus::Draft,
-                StockTransferStatus::Pending,
-            ], true)
-            && $user->id === $stockTransfer->requested_by;
-    }
-
-    public function approve(User $user, StockTransfer $stockTransfer): bool
-    {
-        return $user->hasPermissionTo('approve_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::Pending
-            && $user->id !== $stockTransfer->requested_by;
-    }
-
-    public function reject(User $user, StockTransfer $stockTransfer): bool
-    {
-        return $user->hasPermissionTo('reject_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::Pending
-            && $user->id !== $stockTransfer->requested_by;
-    }
-
-    public function dispatch(User $user, StockTransfer $stockTransfer): bool
-    {
-        return $user->hasPermissionTo('create_stock_transfers')
-            && in_array($stockTransfer->status, [
-                StockTransferStatus::Approved,
-                StockTransferStatus::InProgress,
-            ], true)
-            && $user->worksAt($stockTransfer->from_warehouse_id);
-    }
-
-    public function receive(User $user, StockTransfer $stockTransfer): bool
-    {
-        return $user->hasPermissionTo('receive_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::InProgress
-            && $user->worksAt($stockTransfer->to_warehouse_id);
-    }
-
-    public function cancel(User $user, StockTransfer $stockTransfer): bool
-    {
-        return $user->hasPermissionTo('create_stock_transfers')
-            && in_array($stockTransfer->status, [
-                StockTransferStatus::Draft,
-                StockTransferStatus::Pending,
-                StockTransferStatus::Approved,
-            ], true)
-            && $user->id === $stockTransfer->requested_by;
+        return $this->state(fn () => [
+            'status' => StockTransferStatus::Closed,
+            'approved_by' => User::factory(),
+            'closed_by' => User::factory(),
+            'closed_at' => now(),
+            'close_reason' => $reason,
+        ]);
     }
 }

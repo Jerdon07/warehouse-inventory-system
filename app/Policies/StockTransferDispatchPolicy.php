@@ -1,37 +1,33 @@
 <?php
 
-namespace App\Policies;
+namespace Database\Factories;
 
+use App\Models\StockTransfer;
 use App\Models\StockTransferDispatch;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class StockTransferDispatchPolicy
+/**
+ * @extends Factory<StockTransferDispatch>
+ */
+class StockTransferDispatchFactory extends Factory
 {
-    public function viewAny(User $user): bool
+    public function definition(): array
     {
-        return $user->hasPermissionTo('view_any_stock_transfer_dispatches');
+        return [
+            'stock_transfer_id' => StockTransfer::factory()->inProgress(),
+            'dispatched_by' => User::factory(),
+            'dispatched_at' => now(),
+            'cancelled_by' => null,
+            'cancelled_at' => null,
+        ];
     }
 
-    public function view(User $user, StockTransferDispatch $dispatch): bool
+    public function cancelled(): static
     {
-        return $user->hasPermissionTo('view_stock_transfer_dispatches');
-    }
-
-    public function create(User $user): bool
-    {
-        return $user->hasPermissionTo('create_stock_transfer_dispatches');
-    }
-
-    public function update(User $user, StockTransferDispatch $dispatch): bool
-    {
-        return false;
-    }
-
-    public function cancel(User $user, StockTransferDispatch $dispatch): bool
-    {
-        return $user->hasPermissionTo('cancel_stock_transfer_dispatches')
-            && $dispatch->cancelled_at === null
-            && $user->worksAt($dispatch->stockTransfer->from_warehouse_id)
-            && ! $dispatch->receipts()->exists();
+        return $this->state(fn () => [
+            'cancelled_by' => User::factory(),
+            'cancelled_at' => now(),
+        ]);
     }
 }
