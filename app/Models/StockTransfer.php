@@ -7,15 +7,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-#[Fillable(['from_warehouse_id', 'to_warehouse_id', 'status', 'requested_by', 'approved_by', 'receipt_notes'])]
+#[Fillable(['from_warehouse_id', 'to_warehouse_id', 'status', 'requested_by', 'approved_by', 'closed_by', 'closed_at', 'close_reason'])]
 class StockTransfer extends Model
 {
     protected function casts(): array
     {
         return [
             'status' => StockTransferStatus::class,
+            'closed_at' => 'datetime',
         ];
     }
 
@@ -39,6 +40,11 @@ class StockTransfer extends Model
         return $this->belongsTo(User::class, 'approved_by');
     }
 
+    public function closedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'closed_by');
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(StockTransferItem::class);
@@ -49,14 +55,9 @@ class StockTransfer extends Model
         return $this->hasMany(StockTransferDispatch::class);
     }
 
-    public function receipts(): HasMany
+    public function receipts(): HasManyThrough
     {
-        return $this->hasMany(StockTransferReceipt::class);
-    }
-
-    public function stockMovements(): MorphMany
-    {
-        return $this->morphMany(StockMovement::class, 'referenceable');
+        return $this->hasManyThrough(StockTransferReceipt::class, StockTransferDispatch::class, 'stock_transfer_id', 'dispatch_id');
     }
 
     public function getTransferNumberAttribute(): string

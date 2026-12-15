@@ -2,24 +2,20 @@
 
 namespace App\Models;
 
-use App\StockTransferDispatchStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['stock_transfer_id', 'dispatched_at', 'dispatched_by', 'status'])]
+#[Fillable(['stock_transfer_id', 'dispatched_by', 'dispatched_at', 'cancelled_by', 'cancelled_at'])]
 class StockTransferDispatch extends Model
 {
-    /** @use HasFactory<\Database\Factories\StockTransferDispatchFactory> */
-    use HasFactory;
-
-    protected function casts()
+    protected function casts(): array
     {
         return [
             'dispatched_at' => 'datetime',
-            'status' => StockTransferDispatchStatus::class,
+            'cancelled_at' => 'datetime',
         ];
     }
 
@@ -28,13 +24,23 @@ class StockTransferDispatch extends Model
         return $this->belongsTo(StockTransfer::class);
     }
 
-    public function items(): HasMany
-    {
-        return $this->hasMany(DispatchItem::class);
-    }
-
     public function dispatchedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'dispatched_by');
+    }
+
+    public function cancelledBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cancelled_by');
+    }
+
+    public function receipts(): HasMany
+    {
+        return $this->hasMany(StockTransferReceipt::class, 'dispatch_id');
+    }
+
+    public function stockMovements(): MorphMany
+    {
+        return $this->morphMany(StockMovement::class, 'referenceable');
     }
 }

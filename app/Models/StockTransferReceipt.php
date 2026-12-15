@@ -3,29 +3,32 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['stock_transfer_id', 'received_at', 'received_by'])]
+#[Fillable(['dispatch_id', 'received_by', 'received_at', 'notes'])]
 class StockTransferReceipt extends Model
 {
-    /** @use HasFactory<\Database\Factories\StockTransferReceiptFactory> */
-    use HasFactory;
-
-    public function stockTransfer(): BelongsTo
+    protected function casts(): array
     {
-        return $this->belongsTo(StockTransfer::class);
+        return [
+            'received_at' => 'datetime',
+        ];
+    }
+
+    public function dispatch(): BelongsTo
+    {
+        return $this->belongsTo(StockTransferDispatch::class, 'dispatch_id');
     }
 
     public function receivedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'received_by');
     }
 
-    public function receiptItems(): HasMany
+    public function stockMovements(): MorphMany
     {
-        return $this->hasMany(StockTransferReceiptItem::class);
+        return $this->morphMany(StockMovement::class, 'referenceable');
     }
 }
