@@ -29,7 +29,8 @@ class StockTransferPolicy
             && in_array($stockTransfer->status, [
                 StockTransferStatus::Draft,
                 StockTransferStatus::Pending,
-            ]) && $user->id === $stockTransfer->requested_by;
+            ], true)
+            && $user->id === $stockTransfer->requested_by;
     }
 
     public function approve(User $user, StockTransfer $stockTransfer): bool
@@ -49,15 +50,18 @@ class StockTransferPolicy
     public function dispatch(User $user, StockTransfer $stockTransfer): bool
     {
         return $user->hasPermissionTo('create_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::Approved
-            && $user->id === $stockTransfer->requested_by;
+            && in_array($stockTransfer->status, [
+                StockTransferStatus::Approved,
+                StockTransferStatus::InProgress,
+            ], true)
+            && $user->worksAt($stockTransfer->from_warehouse_id);
     }
 
     public function receive(User $user, StockTransfer $stockTransfer): bool
     {
         return $user->hasPermissionTo('receive_stock_transfers')
-            && $stockTransfer->status === StockTransferStatus::InTransit
-            && $user->id !== $stockTransfer->requested_by;
+            && $stockTransfer->status === StockTransferStatus::InProgress
+            && $user->worksAt($stockTransfer->to_warehouse_id);
     }
 
     public function cancel(User $user, StockTransfer $stockTransfer): bool

@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\StockTransferDispatch;
 use App\Models\User;
-use App\StockTransferDispatchStatus;
 
 class StockTransferDispatchPolicy
 {
@@ -25,22 +24,14 @@ class StockTransferDispatchPolicy
 
     public function update(User $user, StockTransferDispatch $dispatch): bool
     {
-        return $user->hasPermissionTo('update_stock_transfer_dispatches')
-            && $dispatch->dispatched_by === $user->id
-            && $dispatch->status === StockTransferDispatchStatus::Draft;
+        return false;
     }
 
     public function cancel(User $user, StockTransferDispatch $dispatch): bool
     {
         return $user->hasPermissionTo('cancel_stock_transfer_dispatches')
-            && $dispatch->dispatched_by === $user->id
-            && $dispatch->status === StockTransferDispatchStatus::Dispatched;
-    }
-
-    public function delete(User $user, StockTransferDispatch $dispatch): bool
-    {
-        return $user->hasPermissionTo('delete_stock_transfer_dispatches')
-            && $dispatch->dispatched_by === $user->id
-            && $dispatch->status === StockTransferDispatchStatus::Draft;
+            && $dispatch->cancelled_at === null
+            && $user->worksAt($dispatch->stockTransfer->from_warehouse_id)
+            && ! $dispatch->receipts()->exists();
     }
 }
