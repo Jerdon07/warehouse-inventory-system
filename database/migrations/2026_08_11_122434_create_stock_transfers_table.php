@@ -12,11 +12,13 @@ return new class extends Migration
             $table->id();
             $table->foreignId('from_warehouse_id')->constrained('warehouses')->restrictOnDelete();
             $table->foreignId('to_warehouse_id')->constrained('warehouses')->restrictOnDelete();
+            $table->enum('status', ['draft', 'pending', 'approved', 'in_transit', 'closed', 'cancelled', 'rejected'])->default('draft');
 
-            $table->enum('status', ['draft', 'pending', 'approved', 'in_transit', 'closed', 'cancelled', 'rejected']);
-            $table->foreignId('requested_by')->nullable()->constrained('users')->restrictOnDelete();
+            $table->foreignId('requested_by')->constrained('users')->restrictOnDelete();
             $table->foreignId('approved_by')->nullable()->constrained('users')->restrictOnDelete();
-            $table->text('receipt_notes')->nullable();
+            $table->foreignId('closed_by')->nullable()->constrained('users')->restrictOnDelete();
+            $table->dateTime('closed_at')->nullable();
+            $table->text('close_reason')->nullable();
             $table->timestamps();
         });
     }

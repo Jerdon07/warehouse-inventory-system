@@ -12,13 +12,13 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->foreignId('warehouse_location_id')->constrained()->restrictOnDelete();
-
             $table->enum('movement_type', ['sale', 'transfer in', 'transfer out', 'adjustment', 'return', 'damage', 'loss', 'count correction']);
             $table->decimal('quantity', 12, 3);
             $table->nullableMorphs('referenceable');
             $table->foreignId('performed_by')->constrained('users')->restrictOnDelete();
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->index(['product_id', 'warehouse_location_id']);
         });
     }
 

@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('warehouse_locations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('warehouse_id')->constrained()->restrictOnDelete();
+            $table->string('code');
             $table->string('zone')->nullable();
             $table->string('aisle')->nullable();
             $table->string('rack')->nullable();
@@ -19,6 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->timestamps();
             $table->softDeletes();
+            $table->unique(['warehouse_id', 'code']);
         });
     }
 
