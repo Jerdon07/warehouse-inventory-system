@@ -7,7 +7,7 @@ enum StockTransferStatus: string
     case Draft = 'draft';
     case Pending = 'pending';
     case Approved = 'approved';
-    case InTransit = 'in_transit';
+    case InProgress = 'in_progress';
     case Closed = 'closed';
     case Cancelled = 'cancelled';
     case Rejected = 'rejected';
@@ -17,9 +17,9 @@ enum StockTransferStatus: string
         return match ($this) {
             self::Draft => 'Transfer is being prepared but has not been submitted',
             self::Pending => 'Transfer has been submitted and is waiting for approval',
-            self::Approved => 'Transfer was approved and can now be processed',
-            self::InTransit => 'Items have left the source warehouse and are being transported',
-            self::Closed => 'Destination warehouse has confirmed receipt',
+            self::Approved => 'Transfer was approved and can now be dispatched',
+            self::InProgress => 'Stock is being dispatched and received',
+            self::Closed => 'Transfer is finished',
             self::Cancelled => 'Transfer was cancelled before completion',
             self::Rejected => 'Manager rejected the transfer request',
         };
