@@ -11,6 +11,7 @@ class WarehouseLocationSeeder extends Seeder
     {
         WarehouseLocation::firstOrCreate([
             'warehouse_id' => 1,
+            'code' => fake()->word(),
             'zone' => 'Zone A',
             'aisle' => 'Aisle 2',
             'rack' => 'Rack B',
