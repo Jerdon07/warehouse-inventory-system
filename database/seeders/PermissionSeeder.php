@@ -33,9 +33,8 @@ class PermissionSeeder extends Seeder
             'stock_transfers',
             'stock_transfer_items',
             'stock_transfer_dispatches',
-            'dispatch_items',
             'stock_transfer_receipts',
-            'stock_transfer_receipt_items',
+            'stock_relocations',
 
             // Inventory
             'stock_movements',
