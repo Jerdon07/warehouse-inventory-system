@@ -62,12 +62,12 @@ class ReceiveStockTransferAction
                                 TextInput::make('quantity')->numeric()->required()->minValue(0.001),
                             ]),
                     ]),
-                Textarea::make('receipt_notes')->label('Shortage notes'),
+                Textarea::make('close_reason')->label('Shortage notes'),
             ])
             ->action(function (StockTransfer $record, array $data, Action $action): void {
                 try {
                     app(ReceiveStockTransfer::class)
-                        ->handle($record, $data['items'], $data['receipt_notes'], auth()->user());
+                        ->handle($record, $data['items'], $data['close_reason'], auth()->user());
                 } catch (ValidationException $exception) {
                     Notification::make()->danger()->title($exception->getMessage())->send();
                     $action->halt();
