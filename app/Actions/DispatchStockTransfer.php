@@ -77,7 +77,7 @@ class DispatchStockTransfer
                 $this->fail('Pick at least one item.');
             }
 
-            $transfer->update(['status' => StockTransferStatus::InProgress]);
+            $transfer->update(['status' => StockTransferStatus::InTransit]);
         });
     }
 

@@ -1,23 +1,34 @@
 <?php
 
-namespace Database\Factories;
+namespace App\Policies;
 
-use App\Models\Product;
-use App\Models\StockTransfer;
 use App\Models\StockTransferItem;
-use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\User;
 
-/**
- * @extends Factory<StockTransferItem>
- */
-class StockTransferItemFactory extends Factory
+class StockTransferItemPolicy
 {
-    public function definition(): array
+    public function viewAny(User $user): bool
     {
-        return [
-            'stock_transfer_id' => StockTransfer::factory(),
-            'product_id' => Product::factory(),
-            'quantity' => fake()->randomFloat(3, 1, 100),
-        ];
+        return $user->hasPermissionTo('view_any_stock_transfer_items');
+    }
+
+    public function view(User $user, StockTransferItem $stockTransferItem): bool
+    {
+        return $user->hasPermissionTo('view_stock_transfer_items');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->hasPermissionTo('create_stock_transfer_items');
+    }
+
+    public function update(User $user, StockTransferItem $stockTransferItem): bool
+    {
+        return $user->hasPermissionTo('update_stock_transfer_items');
+    }
+
+    public function delete(User $user, StockTransferItem $stockTransferItem): bool
+    {
+        return $user->hasPermissionTo('delete_stock_transfer_items');
     }
 }

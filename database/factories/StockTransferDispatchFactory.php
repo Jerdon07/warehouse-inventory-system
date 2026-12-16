@@ -5,8 +5,6 @@ namespace Database\Factories;
 use App\Models\StockTransfer;
 use App\Models\StockTransferDispatch;
 use App\Models\User;
-use App\StockTransferDispatchStatus;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -14,17 +12,22 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class StockTransferDispatchFactory extends Factory
 {
-    /**
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'stock_transfer_id' => StockTransfer::inRandomOrder()->value('id'),
+            'stock_transfer_id' => StockTransfer::factory()->inProgress(),
+            'dispatched_by' => User::factory(),
             'dispatched_at' => now(),
-            'dispatched_by' => User::whereRelation('roles', 'name', 'Warehouse Manager')
-                ->inRandomOrder()->value('id'),
-            'status' => StockTransferDispatchStatus::Dispatched,
+            'cancelled_by' => null,
+            'cancelled_at' => null,
         ];
+    }
+
+    public function cancelled(): static
+    {
+        return $this->state(fn () => [
+            'cancelled_by' => User::factory(),
+            'cancelled_at' => now(),
+        ]);
     }
 }
